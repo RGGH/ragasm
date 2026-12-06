@@ -76,3 +76,29 @@ Run with `--verbose` on ~10 real questions and ~10 junk ones (e.g. "what is 2+3"
 - Only plain text / markdown ingestion; convert PDFs first.
 - 1.7B is decent at extractive answers but will still stumble on multi-step synthesis.
 - Not tool-calling: the Rust code decides when to retrieve, not the model.
+
+## Tip
+
+`is_char_boundary` is a method on `str` in Rust's standard library, so no import is needed.
+
+`s.is_char_boundary(n)` returns `true` if byte position `n` sits at the start of a character (or at the very start or end of the string), and `false` if it lands in the middle of a multi-byte character.
+
+It matters because Rust strings are UTF-8, where characters take 1 to 4 bytes. Plain ASCII is 1 byte each, but something like `é` is 2 bytes and `😀` is 4. Slicing a string at a byte index inside one of those characters makes Rust panic:
+
+```rust
+let s = "café";        // bytes: c a f [é = 2 bytes]
+&s[..4]                // panic: byte 4 is in the middle of 'é'
+&s[..3]                // ok: "caf"
+&s[..5]                // ok: "café"
+```
+
+In `ragasm` it's used in `chunk()` and `clip()`:
+
+```rust
+let mut cut = max;
+while !rest.is_char_boundary(cut) {
+    cut -= 1;
+}
+```
+
+The code wants to cut at `max` bytes. If that spot is inside a character, it steps back one byte at a time until it reaches a safe boundary. At most 3 steps are ever needed, since a character is at most 4 bytes. That keeps the splitting from crashing on documents with accented letters, smart quotes, emoji and the like.
