@@ -1,8 +1,15 @@
 # ragasm
 
+Local RAG CLI in Rust: **fastembed** (bge-small-en-v1.5) for embeddings, **Qdrant** for vector search, **llm.asm** (Qwen3) for the answer.
+
 <img width="1420" height="867" alt="ragasm" src="https://github.com/user-attachments/assets/855dba83-cb9b-4165-8734-b790da2289e9" />
 
-Local RAG CLI in Rust: **fastembed** (bge-small-en-v1.5) for embeddings, **Qdrant** for vector search, **llm.asm** (Qwen3) for the answer.
+What problem(s) are we solving?
+1. Save token usage - unrelated queries get stock answer, they don't get sent to LLM.
+2. No GPU required, response time is ok for basic query and summary of ingested documents
+3. Deterministic ID's prevent duplicates - uuid::Uuid::new_v5
+
+## Workflow
 
 ```
 question -> embed -> Qdrant top-k -> drop chunks < --min-score
