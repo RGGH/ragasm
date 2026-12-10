@@ -1,5 +1,7 @@
 # ragasm
 
+<img width="1420" height="867" alt="ragasm" src="https://github.com/user-attachments/assets/855dba83-cb9b-4165-8734-b790da2289e9" />
+
 Local RAG CLI in Rust: **fastembed** (bge-small-en-v1.5) for embeddings, **Qdrant** for vector search, **llm.asm** (Qwen3) for the answer.
 
 ```
