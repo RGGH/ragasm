@@ -8,6 +8,7 @@ What problem(s) are we solving?
 1. Save token usage - unrelated queries get stock answer, they don't get sent to LLM.
 2. No GPU required, response time is ok for basic query and summary of ingested documents
 3. Deterministic ID's prevent duplicates - uuid::Uuid::new_v5
+4. Using llm.asm for inference, which can run on bare metal https://github.com/alesha-pro/llm.asm#beyond-linux-beyond-cuda-beyond-the-operating-system
 
 ## Workflow
 
