@@ -8,6 +8,8 @@ question -> embed -> Qdrant top-k -> drop chunks < --min-score
               `-- otherwise -> chunks + question -> asm-llm -> answer + sources
 ```
 
+video : https://youtu.be/7FkGoZDg9Ec
+
 ## Setup
 
 ```bash
